@@ -46,6 +46,30 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
+  /* ---------- company catalog: placeholder until the real PDF is supplied ---------- */
+  var cfg = window.IMP_CATALOG;
+  if (cfg && cfg.available && cfg.file) {
+    var btn = document.querySelector("[data-catalog-btn]");
+    if (btn) {
+      var a = document.createElement("a");
+      a.className = btn.className;
+      a.href = cfg.file;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("download", "");
+      a.innerHTML = btn.innerHTML.replace(" (PDF pending)", "");
+      btn.parentNode.replaceChild(a, btn);
+    }
+    var txt = document.querySelector("[data-catalog-text]");
+    if (txt) txt.textContent = "Take a look at our full range. Download the PT Indopack Multi Perkasa product catalog.";
+    var fb = document.querySelector("[data-catalog-fallback]");
+    if (fb) fb.hidden = true;
+    var foot = document.querySelectorAll("[data-catalog-footer]");
+    Array.prototype.forEach.call(foot, function (f) {
+      f.href = cfg.file; f.target = "_blank"; f.rel = "noopener"; f.textContent = "Download Company Catalog";
+    });
+  }
+
   /* ---------- catalog filter ---------- */
   var filterBar = document.querySelector("[data-filters]");
   var grid = document.getElementById("product-grid");
