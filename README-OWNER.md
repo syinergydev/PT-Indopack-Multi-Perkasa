@@ -1,9 +1,10 @@
 # PT Indopack Multi Perkasa — redesigned site (demo)
 
-Static HTML/CSS/JS. Open index.html or serve the folder. Pages are generated from one data file (build_tools/build.py) — product list, contacts and WhatsApp text live there.
+Static HTML/CSS/JS. Open index.html or serve the folder. Pages are generated from one data file (tools/build.py; run `python3 -I tools/build.py .` from the site root after editing it) — product list, contacts and WhatsApp text live there.
 
 ## Needs owner confirmation / files
-1. **Catalog PDF missing** — it was not in the supplied ZIP. Put the original PDF, named exactly `IMP Product Catalouge.pdf`, in the site root; the Download buttons already point to it.
+1. **Catalog PDF missing — placeholder is live.** To activate: upload the PDF to the site root, then edit `assets/js/catalog-config.js` (set `file` to its exact name and `available: true`). Nothing else changes.
+   (Original note:) **Catalog PDF missing** — it was not in the supplied ZIP. Put the original PDF, named exactly `IMP Product Catalouge.pdf`, in the site root; the Download buttons already point to it.
 2. Sauce Container: no photo or info exists in the archive (page shows an inquiry message).
 3. Paper Tray Medium: spec sheet `PTM.jpg` was a remote file not in the archive. Bento Tray: only a category photo, no spec sheet.
 4. Paper Cup 9 oz: source reused the 7 oz photo as its second image; only the unique photo is shown.
